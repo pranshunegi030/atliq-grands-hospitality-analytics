@@ -108,7 +108,9 @@ The raw datasets are not included in this repository. This is a publicly availab
 **Repository Structure:**
 
 ├── dataset screenshots/              # dataset previews 
+
 ├── hospitality_analysis.ipynb
+
 └── README.md
 
 **Limitations:**
@@ -118,3 +120,4 @@ The raw datasets are not included in this repository. This is a publicly availab
 
 **Author:**
 Pranshu Negi
+🔗 linkedin.com/in/pranshu-negi-016b52270/
