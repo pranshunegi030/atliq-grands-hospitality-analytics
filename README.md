@@ -62,3 +62,59 @@ The raw datasets are not included in this repository. This is a publicly availab
 | Missing **ratings_given** (~58%) | Retained; guests often skip ratings, so imputing would distort results |
 | Missing **capacity** (2 rows) | Filled with the median |
 | Bookings greater than capacity (6 rows) | Identified and flagged as possible overbooking |
+
+**3. Data Transformation:**
+
+- Created **occ_pct = successful_bookings / capacity × 100**.
+- Merged fact tables with hotel, room and date dimensions.
+- Converted date columns to datetime for time-based aggregation.
+- Appended new August data using pd.concat.
+
+**4. Insight Generation:**
+
+**Key Insights:**
+
+**i) Occupancy:**
+
+- **Weekends vs Weekdays:** Occupancy is **72.39% on weekends** vs **50.90% on weekdays**, a ~21 point gap and the biggest untapped opportunity.
+- **By City:** Delhi leads with **61.61%**, followed by Hyderabad (58.14%), Mumbai (57.94%) and Bangalore (56.59%).
+- **By Room Class:** Fairly even, with Presidential highest at **59.30%** and Standard, Elite and Premium around 58%.
+- **June 2022:** Delhi (62.47%) remained the top city and Bangalore (56.58%) the lowest.
+
+**ii) Revenue:**
+
+- **By City:** Mumbai is the revenue leader at about **₹66.86 Cr**, followed by Bangalore (₹42.04 Cr), Hyderabad (₹32.52 Cr) and Delhi (₹29.44 Cr).
+- **Delhi paradox:** Delhi has the *highest occupancy* but the *lowest revenue*, which suggests a pricing or room-mix opportunity.
+- **By Hotel Category:** Luxury hotels generate **61.6%** of revenue (₹105.26 Cr) vs Business hotels at 38.4% (₹65.60 Cr).
+- **Month-wise:** May was highest (₹58.18 Cr), dipped in June (₹55.39 Cr) and recovered in July (₹57.28 Cr).
+
+**iii) Ratings:**
+
+- Average rating by city: Delhi **3.78**, Hyderabad 3.66, Mumbai 3.65 and Bangalore **3.41**. Bangalore has the lowest guest satisfaction and also the lowest occupancy.
+
+**iv) Booking Platforms:**
+
+- "Others" (smaller platforms combined) contribute **40.9%** of revenue, followed by MakeYourTrip (**19.9%**) and Logtrip (**11%**), showing high dependence on third-party channels.
+
+**Business Recommendations:**
+
+1. **Boost weekday demand** with corporate tie-ups, weekday packages and dynamic pricing.
+2. **Review Delhi pricing and room mix**, since high occupancy is not translating into proportional revenue.
+3. **Investigate Bangalore** service quality, as it has the lowest ratings and occupancy.
+4. **Grow direct channels** to reduce commission dependency on third-party platforms.
+5. **Monitor overbooking** by tracking days where bookings exceed capacity.
+6. **Double down on Luxury properties**, the primary revenue driver.
+
+**Repository Structure:**
+
+├── dataset screenshots/              # dataset previews 
+├── hospitality_analysis.ipynb
+└── README.md
+
+**Limitations:**
+
+- Data covers only about 3 months, so seasonality cannot be fully assessed.
+- The August file uses a different column name (`occ%`) and date format than the main data, so it needs standardising before merging with the main dataset.
+
+**Author:**
+Pranshu Negi
