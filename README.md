@@ -32,3 +32,33 @@ The goal of this project is to **clean the raw booking data, build meaningful me
 | dim_rooms.csv | 4 | Room classes: RT1 Standard, RT2 Elite, RT3 Premium, RT4 Presidential |
 | dim_date.csv | 92 | Calendar dimension (May to July 2022): month, week number, weekday/weekend |
 | new_data_august.csv | 7 | Additional August 2022 records, appended to existing data |
+
+**Coverage:** 
+May 2022 to July 2022 (plus a small August sample), 25 properties, 4 cities.
+
+**Note:** 
+The raw datasets are not included in this repository. This is a publicly available hospitality case-study dataset (originally shared by Codebasics for the AtliQ Grands resume project challenge).
+
+**Tech Stack:**
+
+- **Language:** Python 3
+- **Libraries:** Pandas, Matplotlib
+- **Environment:** Jupyter Notebook
+
+**Project Workflow:**
+
+**1. Data Exploration:**
+
+- Inspected shape, unique values, summary statistics and distributions of all tables.
+- Visualised booking platform counts and hotel distribution by city.
+
+**2. Data Cleaning:**
+
+| Issue | Action |
+|-------|--------|
+| Zero/negative guest counts (9 rows) | Removed |
+| Extreme **revenue_generated** outliers (5 rows, e.g. ₹2.8 crore for a single booking) | Removed using the **3 Standard Deviation rule** |
+| High **revenue_realized** values | Validated per room category; legitimate Presidential (RT4) bookings, so retained |
+| Missing **ratings_given** (~58%) | Retained; guests often skip ratings, so imputing would distort results |
+| Missing **capacity** (2 rows) | Filled with the median |
+| Bookings greater than capacity (6 rows) | Identified and flagged as possible overbooking |
